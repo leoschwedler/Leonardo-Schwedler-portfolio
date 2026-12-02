@@ -1,0 +1,250 @@
+<div class="stage" [class.gone]="win.minimized()" [class.max]="win.maximized()">
+  <section
+    #windowEl
+    class="window"
+    [class.boot]="booting()"
+    [class.max]="win.maximized()"
+    (animationend)="$event.target === $event.currentTarget && onBootEnd()"
+    aria-label="Terminal com o portfólio de Leonardo Schwedler"
+  >
+    <div class="titlebar">
+      <div class="lights">
+        <button class="r" type="button" aria-label="Fechar janela" data-g="×" (click)="win.minimize()"></button>
+        <button class="y" type="button" aria-label="Minimizar janela" data-g="−" (click)="win.minimize()"></button>
+        <button class="gr" type="button" aria-label="Maximizar janela" data-g="+" (click)="win.toggleMax()"></button>
+      </div>
+      <div class="title">
+        <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true">
+          <rect x=".5" y=".5" width="13" height="11" rx="2" fill="none" stroke="#9AA0A8" />
+          <path d="M3 4l2 2-2 2M6.5 8.5H10" stroke="#9AA0A8" fill="none" stroke-linecap="round" />
+        </svg>
+        leonardo — zsh — 120×40
+      </div>
+    </div>
+
+    <div class="term" #term (click)="onTermClick($event)">
+      @for (line of lines(); track line.id) {
+        <div class="block ln">
+          @switch (line.kind) {
+            @case ('prompt') {
+              <div class="prompt-line">
+                <ng-container *ngTemplateOutlet="ps1; context: { agent: line.agent }" />
+                <span>{{ line.text }}</span>
+              </div>
+            }
+            @case ('text') {
+              <div class="pre">
+                @for (s of line.segs; track $index) {
+                  @if (s.cmd) {
+                    <button class="run" type="button" (click)="run(s.cmd)">{{ s.text }}</button>
+                  } @else {
+                    <span [class]="s.tone ?? ''" [class.bold]="s.bold">{{ s.text }}</span>
+                  }
+                }
+              </div>
+            }
+            @case ('you') {
+              <div class="you"><span class="p bold">›</span> {{ line.text }}</div>
+            }
+            @case ('answer') {
+              <div class="ai">
+                <span class="p">◆</span>
+                <span class="ans">
+                  @if (line.status() === 'thinking') {
+                    <span class="muted">{{ spinner() }} pensando…</span>
+                  } @else {
+                    @for (part of line.text() | rich; track $index) {@if (part.bold) {<b>{{ part.text }}</b>} @else if (part.code) {<span class="y">{{ part.text }}</span>} @else {<span>{{ part.text }}</span>}}
+                    @if (line.status() === 'stopped') {
+                      <span class="muted"> [interrompido]</span>
+                    }
+                  }
+                </span>
+              </div>
+            }
+            @case ('section') {
+              @switch (line.name) {
+                @case ('welcome') {
+                  <p><span class="g bold">{{ P.NAME }}</span>&nbsp; <span class="muted">{{ P.ROLE }}</span></p>
+                }
+                @case ('help') {
+                  <p class="muted">Comandos disponíveis. Clique em um nome ou digite e tecle Enter.</p>
+                  <div class="helpgrid stagger">
+                    @for (h of P.HELP; track h.cmd) {
+                      <button class="run" type="button" (click)="run(h.cmd)">{{ h.cmd }}</button>
+                      <span [class]="h.highlight ? 'p' : 'muted'">{{ h.desc }}</span>
+                    }
+                  </div>
+                }
+                @case ('sobre') {
+                  <div class="prose stagger">
+                    <p class="y bold"># {{ P.NAME }}</p>
+                    <p class="b">{{ P.HEADLINE }}</p>
+                    <p>
+                      Desenvolvedor full stack com mais de 3 anos de experiência em sistemas corporativos, aplicações web e
+                      produtos digitais para o setor bancário e financeiro, no Brasil e na Itália, em projetos para o
+                      <span class="y">Banco Next (Bradesco)</span> e o <span class="y">Intesa Sanpaolo</span>.
+                    </p>
+                    <p>
+                      No back-end, desenvolvo APIs REST com <span class="g">Java e Spring Boot</span>, integradas a PostgreSQL e
+                      MySQL, com testes automatizados em JUnit e Mockito. No front-end, construo interfaces com
+                      <span class="g">Angular, React e TypeScript</span>.
+                    </p>
+                    <p>
+                      Trabalho com Clean Architecture, SOLID, injeção de dependência, Docker, AWS e automação de deploy (CI/CD).
+                      Tenho vivência em equipes internacionais, com italiano profissional.
+                    </p>
+                    <p class="y bold"># Foco atual: IA aplicada a sistemas reais</p>
+                    <p>
+                      Uso minha base em <span class="g">Java, Spring Boot e Angular</span> para levar modelos de linguagem para
+                      dentro de produtos que já existem, com a mesma disciplina de testes, arquitetura e deploy que usei em
+                      sistemas bancários.
+                    </p>
+                    <div class="kv">
+                      <span class="b">LLMs</span><span>integração com APIs de modelos em serviços Spring Boot, com validação das respostas e controle de custo.</span>
+                      <span class="b">RAG</span><span>busca de contexto em documentos (embeddings, trechos relevantes) para respostas com fonte, atrás de uma API Spring Boot.</span>
+                      <span class="b">Agentes</span><span>modelos que chamam APIs internas para executar tarefas, com limites claros de permissão e log de cada chamada.</span>
+                      <span class="b">Produção</span><span>testes, arquitetura limpa, Docker e deploy automatizado: IA que roda de verdade, não só demo.</span>
+                    </div>
+                    <p class="muted">Quer perguntar algo? <button class="run" type="button" (click)="run('leo-ia')">leo-ia</button> · Próximo passo: <button class="run" type="button" (click)="run('experiencia')">experiencia</button></p>
+                  </div>
+                }
+                @case ('stack') {
+                  <p class="muted">$ cat stack.json</p>
+                  <div class="pre">{{ '{' }}
+                    @for (entry of P.STACK; track entry[0]; let last = $last) {
+                      <div class="json-row">
+                        &nbsp;&nbsp;<span class="b">"{{ entry[0] }}"</span>: [@for (t of entry[1]; track t; let lt = $last) {<span class="g">"{{ t }}"</span>@if (!lt) {, }}]@if (!last) {,}
+                      </div>
+                    }
+                    {{ '}' }}</div>
+                }
+                @case ('ia') {
+                  <div class="prose stagger">
+                    <p class="y bold"># Foco atual: IA aplicada a sistemas reais</p>
+                    <p>
+                      Uso minha base em <span class="g">Java, Spring Boot e Angular</span> para levar modelos de linguagem para
+                      dentro de produtos que já existem, com a mesma disciplina de testes, arquitetura e deploy que usei em
+                      sistemas bancários.
+                    </p>
+                    <div class="kv">
+                      <span class="b">LLMs</span><span>integração com APIs de modelos em serviços Spring Boot, com validação das respostas e controle de custo.</span>
+                      <span class="b">RAG</span><span>busca de contexto em documentos (embeddings, trechos relevantes) para respostas com fonte, atrás de uma API Spring Boot.</span>
+                      <span class="b">Agentes</span><span>modelos que chamam APIs internas para executar tarefas, com limites claros de permissão e log de cada chamada.</span>
+                      <span class="b">Produção</span><span>testes, arquitetura limpa, Docker e deploy automatizado: IA que roda de verdade, não só demo.</span>
+                      <span class="b">Exemplo</span><span>o leo-agent deste portfólio: um chat com streaming, prompt de sistema no servidor e chave fora do front-end.</span>
+                    </div>
+                    <p class="muted">Quer perguntar algo? <button class="run" type="button" (click)="run('leo-ia')">leo-ia</button></p>
+                  </div>
+                }
+                @case ('contato') {
+                  <div class="kv stagger">
+                    <span class="y bold">e-mail</span>
+                    <span>{{ P.EMAIL }}<button class="copy" type="button" (click)="copyEmail()">copiar</button></span>
+                    <span class="y bold">linkedin</span>
+                    <span><a class="link" [href]="P.LINKEDIN_URL" target="_blank" rel="noopener">{{ P.LINKEDIN_LABEL }}</a></span>
+                    <span class="y bold">local</span><span>{{ P.LOCATION }}</span>
+                  </div>
+                }
+                @case ('experiencia') {
+                  @for (job of P.JOBS; track job.company) {
+                    <div class="job">
+                      <div class="job-head">
+                        <span><span class="g bold">{{ job.role }}</span> <span class="muted">&#64;</span> <span class="y">{{ job.company }}</span></span>
+                        <span class="muted">{{ job.period }}</span>
+                      </div>
+                      <div class="muted">{{ job.place }}</div>
+                      <ul class="stagger">
+                        @for (item of job.items; track $index) {
+                          <li>{{ item }}</li>
+                        }
+                      </ul>
+                      <div class="muted tech">tecnologias: {{ job.tech }}</div>
+                    </div>
+                  }
+                }
+                @case ('formacao') {
+                  <div class="prose stagger">
+                    @for (e of P.EDUCATION; track e.course) {
+                      <p><span class="g bold">{{ e.course }}</span> <span class="muted">{{ e.where }}</span></p>
+                    }
+                    <p class="y">Cursos</p>
+                    @for (c of P.COURSES; track c) {
+                      <p>{{ c }}</p>
+                    }
+                  </div>
+                }
+                @case ('idiomas') {
+                  <div class="kv stagger">
+                    @for (l of P.LANGUAGES; track l.name) {
+                      <span class="y bold">{{ l.name }}</span>
+                      <span>{{ l.level }} <span class="g">{{ '█'.repeat(l.filled) }}</span><span class="muted">{{ '░'.repeat(10 - l.filled) }}</span> <span class="muted">{{ l.note }}</span></span>
+                    }
+                  </div>
+                }
+                @case ('neofetch') {
+                  <div class="kv stagger">
+                    <span class="y bold">cargo</span><span>{{ P.ROLE }}</span>
+                    <span class="y bold">local</span><span>{{ P.LOCATION }}</span>
+                    <span class="y bold">experiência</span><span>3+ anos em bancos e fintechs, no Brasil e na Itália</span>
+                    <span class="y bold">back-end</span><span>Java, Spring Boot, microsserviços</span>
+                    <span class="y bold">front-end</span><span>Angular, React, TypeScript</span>
+                    <span class="y bold">cloud</span><span>AWS, Docker</span>
+                    <span class="y bold">ia</span><span>LLMs, RAG, agentes</span>
+                  </div>
+                }
+                @case ('ls') {
+                  <p><span class="b">experiencia/</span>&nbsp; sobre.md&nbsp; stack.json&nbsp; ia.md&nbsp; formacao.md&nbsp; idiomas.txt&nbsp; contato.vcf&nbsp; <span class="r">curriculo.pdf</span></p>
+                }
+                @case ('agent-intro') {
+                  <div class="box stagger">
+                    <p class="p bold">◆ leo-agent</p>
+                    <p>Assistente que conhece a carreira do Leonardo. Pergunte sobre experiência, stack, bancos onde ele trabalhou, idiomas ou disponibilidade.</p>
+                    <p class="muted">/sair volta ao shell. Ctrl+C interrompe uma resposta.</p>
+                    <div class="ask">
+                      @for (s of P.SUGGESTIONS; track s) {
+                        <button type="button" (click)="ask(s)">{{ s }}</button>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+            }
+          }
+        </div>
+      }
+
+      <div class="prompt-line">
+        <ng-container *ngTemplateOutlet="ps1; context: { agent: chatActive() }" />
+        <input
+          #inputEl
+          id="terminal-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Digite um comando"
+          [value]="input()"
+          (input)="input.set($any($event.target).value)"
+          (keydown)="onKeydown($event)"
+        />
+      </div>
+    </div>
+  </section>
+</div>
+
+@if (!win.minimized()) {
+  <nav class="quick" aria-label="Comandos rápidos">
+    <span>Atalhos:</span>
+    @for (h of P.HELP; track h.cmd) {
+      <button type="button" [class.hl]="h.highlight" (click)="run(h.cmd)">{{ h.highlight ? '◆ ' : '' }}{{ h.cmd }}</button>
+    }
+  </nav>
+}
+
+<ng-template #ps1 let-agent="agent">
+  @if (agent) {
+    <span class="ps1"><span class="p bold">◆ leo-agent</span>{{ ' ' }}<span class="muted">›</span></span>
+  } @else {
+    <span class="ps1"><span class="g bold">leonardo&#64;schwedler</span>{{ ' ' }}<span class="b">~/portfolio</span>{{ ' ' }}<span class="muted">%</span></span>
+  }
+</ng-template>

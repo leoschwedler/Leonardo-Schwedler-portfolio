@@ -1,0 +1,33 @@
+@if (pad.open()) {
+  <div class="lp" role="dialog" aria-modal="true" aria-label="Projetos" (click)="backdrop($event)">
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      <input
+        #search
+        type="text"
+        placeholder="Buscar"
+        aria-label="Buscar projetos"
+        autocomplete="off"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        (keydown.enter)="enter()"
+      />
+    </label>
+
+    <div class="grid">
+      @for (p of items(); track p.name; let i = $index) {
+        <a class="proj" [href]="p.url" target="_blank" rel="noopener" [style.--i]="i" (click)="pad.close()">
+          <span class="pi" [style.background]="p.color">
+            @if (p.image) { <img [src]="p.image" alt="" /> } @else { {{ p.icon }} }
+          </span>
+          <span class="pn">{{ p.name }}</span>
+        </a>
+      } @empty {
+        <p class="none">{{ all.length ? 'Nenhum projeto encontrado.' : 'Projetos em breve.' }}</p>
+      }
+    </div>
+
+    <span class="dots" aria-hidden="true"><i></i></span>
+    <p class="hint">Esc ou clique fora para fechar</p>
+  </div>
+}

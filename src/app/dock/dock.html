@@ -1,0 +1,74 @@
+<button class="app" type="button" aria-label="Abrir Terminal" [style.--m]="scale()[0]" [class.hop]="hop()" (animationend)="hop.set(false)" (click)="openTerminal()">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#555A64" /><stop offset="1" stop-color="#17181C" /></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#gT)" />
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="rgba(255,255,255,.2)" />
+    <rect x="9" y="12" width="46" height="40" rx="5" fill="#0B0C0E" />
+    <rect x="9" y="12" width="46" height="7" rx="3" fill="#24262B" />
+    <circle cx="14" cy="15.5" r="1.4" fill="#FF5F57" /><circle cx="18.5" cy="15.5" r="1.4" fill="#FEBC2E" /><circle cx="23" cy="15.5" r="1.4" fill="#28C840" />
+    <path d="M16 26l7 6-7 6" fill="none" stroke="#7EE2A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M27 40h13" stroke="#E4E6EA" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M16 2h32a14 14 0 0 1 14 14v2Q32 8 2 18v-2A14 14 0 0 1 16 2z" fill="rgba(255,255,255,.08)" />
+  </svg>
+  <span class="tip">Terminal</span><span class="dot"></span>
+</button>
+
+<a class="app" [href]="linkedin" target="_blank" rel="noopener" aria-label="Abrir LinkedIn" [style.--m]="scale()[1]">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E93F0" /><stop offset="1" stop-color="#0A57A8" /></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#gL)" />
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="rgba(255,255,255,.22)" />
+    <rect x="16" y="27" width="7.5" height="21" rx="1.5" fill="#fff" /><circle cx="19.75" cy="19.5" r="4.4" fill="#fff" />
+    <path d="M28.5 27h7v3.1c1.4-2.3 3.9-3.7 7.2-3.7 5.6 0 7.8 3.5 7.8 9.1V48h-7.5V37.3c0-2.9-.9-4.7-3.5-4.7-2.7 0-3.9 2-3.9 4.8V48h-7.1z" fill="#fff" />
+    <path d="M16 2h32a14 14 0 0 1 14 14v2Q32 8 2 18v-2A14 14 0 0 1 16 2z" fill="rgba(255,255,255,.1)" />
+  </svg>
+  <span class="tip">LinkedIn</span>
+</a>
+
+<button class="app" type="button" aria-label="Copiar e-mail" [style.--m]="scale()[2]" (click)="copyEmail()">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CCBFF" /><stop offset="1" stop-color="#1D6FE0" /></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#gM)" />
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="rgba(255,255,255,.25)" />
+    <rect x="11" y="18" width="42" height="29" rx="4.5" fill="#fff" />
+    <path d="M12.5 20.5L32 35l19.5-14.5" fill="none" stroke="#2F7FE6" stroke-width="3" stroke-linejoin="round" />
+    <path d="M16 2h32a14 14 0 0 1 14 14v2Q32 8 2 18v-2A14 14 0 0 1 16 2z" fill="rgba(255,255,255,.12)" />
+  </svg>
+  <span class="tip">Copiar e-mail</span>
+</button>
+
+<span class="sep" aria-hidden="true"></span>
+
+<button class="app" type="button" aria-label="Abrir Projetos (Launchpad)" aria-haspopup="dialog" [attr.aria-expanded]="launchpad.open()" [style.--m]="scale()[3]" (click)="launchpad.toggle()">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F6" /><stop offset="1" stop-color="#9BA1AE" /></linearGradient>
+      <linearGradient id="gR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" /><stop offset=".55" stop-color="#E3E6EC" /><stop offset="1" stop-color="#AEB4C0" /></linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#gP)" />
+    <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="rgba(255,255,255,.6)" />
+    <g transform="rotate(45 32 32)">
+      <path d="M32 8c8 5 11 14 11 25v9H21v-9c0-11 3-20 11-25z" fill="url(#gR)" stroke="#6B7180" stroke-width="1.2" />
+      <path d="M32 8c3 2 5.5 4.5 7 7.500H25C26.500 12.500 29 10 32 8z" fill="#E5484D" />
+      <circle cx="32" cy="26" r="5" fill="#2F7FE6" stroke="#6B7180" stroke-width="1.2" />
+      <circle cx="30.300" cy="24.300" r="1.400" fill="rgba(255,255,255,.7)" />
+      <path d="M21 34l-8 9v4l8-3zM43 34l8 9v4l-8-3z" fill="#E5484D" stroke="#9E2F34" stroke-width=".8" />
+      <path d="M26 42h12l-3 5h-6z" fill="#8C92A0" />
+      <path d="M27.500 47h9L32 58z" fill="#FF9F1C" /><path d="M29.800 47h4.400L32 53z" fill="#FFE066" />
+    </g>
+  </svg>
+  <span class="tip">Projetos</span>
+</button>
+
+<button class="app" type="button" aria-label="Baixar currículo em PDF" [style.--m]="scale()[4]" (click)="downloadCv()">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M15 3h25l13 13v43a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#F6F6F3" />
+    <path d="M40 3v10a3 3 0 0 0 3 3h10z" fill="#D5D9DF" />
+    <rect x="9" y="22" width="30" height="13" rx="2.5" fill="#E5484D" />
+    <text x="24" y="31.6" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="9.5" fill="#fff">PDF</text>
+    <path d="M18 42h24M18 47h19M18 52h14" stroke="#C3C8D1" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="49" cy="50" r="11" fill="#2F8F8A" stroke="#fff" stroke-width="2.2" />
+    <path d="M49 44v11M44.5 51l4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="tip">Baixar currículo</span>
+</button>

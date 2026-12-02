@@ -1,0 +1,12 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.desk {
+  position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding-block: 36px 120px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); transform: translateX(-50%); z-index: 25;
+  background: rgba(30, 32, 40, .95); color: #EDEFF2; font: 13px var(--ui); padding: 8px 14px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+@media (max-width: 700px) { .desk { padding-block: 16px 110px; } }
