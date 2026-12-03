@@ -65,7 +65,7 @@ export const JOBS: Job[] = [
 
 export const STACK: [string, string[]][] = [
   ['ia', ['LLMs', 'RAG', 'Agentes de IA']],
-  ['backend', ['Java', 'Spring Boot', 'APIs REST', 'Microsserviços', 'RabbitMQ']],
+  ['backend', ['Java', 'Python', 'Spring Boot', 'APIs REST', 'Microsserviços', 'RabbitMQ']],
   ['frontend', ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML', 'CSS']],
   ['dados', ['PostgreSQL', 'MySQL', 'SQL']],
   ['testes', ['JUnit', 'Mockito', 'code review', 'SOLID']],
